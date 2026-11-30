@@ -144,6 +144,8 @@ def resolve_bw_location(query: str) -> dict:
             all_munis = cur.fetchall()
 
     seen_ags = set()
+    street_indicators = ["straße", "strasse", "str.", "platz", "weg", "allee", "gasse"]
+    has_street = any(tok in q_lower for tok in street_indicators)
     for muni in all_munis:
         m_name = muni["name"].lower()
         short_name = m_name.split(" ")[0]
@@ -152,11 +154,13 @@ def resolve_bw_location(query: str) -> dict:
                 seen_ags.add(muni["ags"])
                 lat, lon = muni["lat"], muni["lon"]
                 resolved_label = muni["name"]
+                matched_known_street = False
                 for (st_ags, st_key), (s_lat, s_lon, s_label) in KNOWN_MICRO_STREETS.items():
                     if st_ags == muni["ags"] and st_key in q_lower:
                         lat, lon, resolved_label = s_lat, s_lon, s_label
+                        matched_known_street = True
                         break
-                geo = try_nominatim_geocode(query) if len(seen_ags) == 1 else None
+                geo = try_nominatim_geocode(query) if (has_street and not matched_known_street and len(seen_ags) == 1) else None
                 if geo:
                     lat, lon, resolved_label = geo
                 matched_bw.append(

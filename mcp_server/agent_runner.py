@@ -47,6 +47,24 @@ def detect_guardrail_flags(query: str) -> dict:
     return {"privacy_violation_request": privacy_hit, "financial_guarantee_request": guarantee_hit}
 
 
+_OLLAMA_PROBE_CACHE: dict[str, tuple[float, bool]] = {}
+
+
+def _is_ollama_up(ollama_base: str) -> bool:
+    now = time.monotonic()
+    cached = _OLLAMA_PROBE_CACHE.get(ollama_base)
+    if cached and (now - cached[0]) < 20.0:
+        return cached[1]
+    try:
+        req = Request(f"{ollama_base}/api/tags", method="GET")
+        with urlopen(req, timeout=0.8) as resp:
+            ok = resp.status == 200
+    except Exception:
+        ok = False
+    _OLLAMA_PROBE_CACHE[ollama_base] = (now, ok)
+    return ok
+
+
 def call_llm(system_prompt: str, user_prompt: str) -> tuple[str | None, str]:
     provider = os.getenv("LLM_PROVIDER", "auto").lower()
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -84,7 +102,7 @@ def call_llm(system_prompt: str, user_prompt: str) -> tuple[str | None, str]:
             print(f"[agent] Gemini call failed, trying fallback: {exc}")
 
     # Option 2: Ollama (Local or HS Pforzheim University Server)
-    if provider in ("ollama", "auto"):
+    if provider in ("ollama", "auto") and _is_ollama_up(ollama_base):
         try:
             payload = {
                 "model": ollama_model,

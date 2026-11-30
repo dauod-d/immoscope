@@ -63,7 +63,7 @@ CREATE INDEX IF NOT EXISTS idx_rag_tsv ON rag_chunks USING GIN (tsv);
 -- 4. Saved Investor Exposés / Briefings (MCP Write Tool #1)
 CREATE TABLE IF NOT EXISTS saved_briefings (
     briefing_id SERIAL PRIMARY KEY,
-    ags VARCHAR(32),
+    ags TEXT,
     location_query VARCHAR(255) NOT NULL,
     investor_persona VARCHAR(64) NOT NULL,
     overall_score INTEGER NOT NULL,

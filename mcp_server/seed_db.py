@@ -138,6 +138,7 @@ def seed_all() -> dict:
 
     with psycopg.connect(dsn) as conn:
         with conn.cursor() as cur:
+            cur.execute("ALTER TABLE saved_briefings ALTER COLUMN ags TYPE TEXT;")
             # 1. Seed municipalities
             with (DATA_DIR / "bw_municipalities.csv").open("r", encoding="utf-8") as f:
                 reader = csv.DictReader(f)
