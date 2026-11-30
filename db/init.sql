@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS rag_chunks (
     content TEXT NOT NULL,
     source_citation VARCHAR(255) NOT NULL,
     embedding vector(768),
-    tsv tsvector GENERATED ALWAYS AS (to_tsvector('german', coalesce(doc_title, '') || ' ' || coalesce(section_title, '') || ' ' || coalesce(content, ''))) STORED
+    tsv tsvector GENERATED ALWAYS AS (to_tsvector('german'::regconfig, coalesce(doc_title, '') || ' ' || coalesce(section_title, '') || ' ' || coalesce(content, ''))) STORED
 );
 
 CREATE INDEX IF NOT EXISTS idx_rag_tsv ON rag_chunks USING GIN (tsv);

@@ -383,7 +383,7 @@ def retrieve_rag_sources(query: str, top_k: int = 4) -> dict:
     vec_literal = f"[{','.join(f'{v:.6f}' for v in q_emb)}]" if q_emb else None
 
     tokens = [
-        t for t in re.findall(r"[a-zA-ZäöüÄÖÜß0-9§-]+", query.lower())
+        t for t in re.findall(r"[a-zA-ZäöüÄÖÜß0-9]+", query.lower())
         if len(t) >= 3 and t not in {"und", "der", "die", "das", "für", "von", "mit", "wie", "ein", "eine", "oder", "bei"}
     ]
     or_tsquery = " | ".join(tokens[:12]) if tokens else "wohnung | verkehr | baden"
