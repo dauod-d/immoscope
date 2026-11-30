@@ -339,7 +339,7 @@ def generate_investor_briefing(
         }
         user_prompt = (
             "Erstelle auf Basis dieser verifizierten Tool-Daten das angeforderte Briefing auf Deutsch:\n\n"
-            f"```json\n{json.dumps(user_context, ensure_ascii=False, indent=2)}\n```"
+            f"```json\n{json.dumps(user_context, ensure_ascii=False, indent=2, default=str)}\n```"
         )
         report_md, engine_used = call_llm(system_prompt, user_prompt)
 

@@ -395,8 +395,8 @@ def retrieve_rag_sources(query: str, top_k: int = 4) -> dict:
                     """
                     SELECT
                         chunk_id, dataset_key, doc_title, section_title, content, source_citation,
-                        COALESCE(1 - (embedding <=> %s::vector), 0.0) AS vector_score,
-                        ts_rank_cd(tsv, to_tsquery('german', %s)) AS fts_score
+                        COALESCE(1 - (embedding <=> %s::vector), 0.0)::float8 AS vector_score,
+                        ts_rank_cd(tsv, to_tsquery('german', %s))::float8 AS fts_score
                     FROM rag_chunks
                     ORDER BY (COALESCE(1 - (embedding <=> %s::vector), 0.0) * 0.65 + ts_rank_cd(tsv, to_tsquery('german', %s)) * 0.35) DESC
                     LIMIT %s;
@@ -408,8 +408,8 @@ def retrieve_rag_sources(query: str, top_k: int = 4) -> dict:
                     """
                     SELECT
                         chunk_id, dataset_key, doc_title, section_title, content, source_citation,
-                        0.0 AS vector_score,
-                        ts_rank_cd(tsv, to_tsquery('german', %s)) AS fts_score
+                        0.0::float8 AS vector_score,
+                        ts_rank_cd(tsv, to_tsquery('german', %s))::float8 AS fts_score
                     FROM rag_chunks
                     ORDER BY ts_rank_cd(tsv, to_tsquery('german', %s)) DESC, chunk_id ASC
                     LIMIT %s;

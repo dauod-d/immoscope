@@ -61,7 +61,7 @@ def mcp_get_mobility_and_rail_score(
 @mcp.tool()
 def mcp_retrieve_rag_sources(query: str, top_k: int = 4) -> str:
     """[READ] Durchsucht die 3+ RAG-Wissensdatensätze (LBO BW, Mietpreisbremse, Grundsteuer, Open-Data-Methodik, Marktprofile) mit Zitaten."""
-    return json.dumps(retrieve_rag_sources(query, top_k), ensure_ascii=False)
+    return json.dumps(retrieve_rag_sources(query, top_k), ensure_ascii=False, default=str)
 
 
 @mcp.tool()
