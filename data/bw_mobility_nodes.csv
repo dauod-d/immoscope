@@ -26,7 +26,7 @@ MOB-024,Böblingen Bahnhof,08115003,Böblingen,Regional- und S-Bahnknoten,"IC,RE
 MOB-025,Ravensburg Bahnhof,08436064,Ravensburg,Regionalbahnhof,"IRE,RE,BOB,Bus",47.7858,9.6067,190,A,26,27900,true,mobidata-bw:nvbw-haltestellen-spnv-2025
 MOB-026,Rastatt Bahnhof,08216043,Rastatt,Regional- und S-Bahnknoten,"RE,RB,S7,S71,S8,S81",48.8606,8.2156,285,A,21,30400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
 MOB-027,Lörrach Hauptbahnhof,08336050,Lörrach,S-Bahn-Knoten Basel,"S5,S6 Wiesentalbahn,Bus",47.6134,7.6653,215,A,27,28100,true,mobidata-bw:nvbw-haltestellen-spnv-2025
-MOB-028,Bruchsal Bahnhof,08215009,Bruchsal,Fern-, Regional- und S-Bahnknoten,"IC,IRE,RE,S3,S31,S32,S9",49.1247,8.5906,420,A,23,33800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-028,Bruchsal Bahnhof,08215009,Bruchsal,"Fern-, Regional- und S-Bahnknoten","IC,IRE,RE,S3,S31,S32,S9",49.1247,8.5906,420,A,23,33800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
 MOB-029,Weinheim (Bergstr) Hauptbahnhof,08226096,Weinheim,Regional- und S-Bahnknoten,"IC,RE,RB,S6,RNV-Linie 5",49.5539,8.6656,310,A,22,29200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
 MOB-030,Mühlacker Bahnhof,08236040,Mühlacker,Regionalbahnhof Knoten Westbahn,"IRE,RE,RB,MEX17,S5",48.9539,8.8482,240,A,14,22600,true,mobidata-bw:nvbw-haltestellen-spnv-2025
 MOB-031,Baiersbronn Bahnhof,08237004,Baiersbronn,Regional- und S-Bahnhof Murgtal,"RE40,RB41,S8,S81",48.5042,8.3749,92,B,8,11400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
