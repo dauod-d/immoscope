@@ -1,0 +1,347 @@
+{
+  "metadata": {
+    "project": "ImmoScope BW - Standort- & Exposé-Planer auf Basis von daten.bw",
+    "course": "BIS5151: Generative Artificial Intelligence (WS 2026/27)",
+    "created_before_build_at": "2026-11-30T11:03:00+01:00",
+    "total_cases": 30,
+    "core_minimum_cases": 10,
+    "primary_metrics": [
+      "citation_presence_rate",
+      "numeric_grounding_accuracy",
+      "boundary_handling_pass_rate",
+      "required_sections_completeness"
+    ]
+  },
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "is_core_10": true,
+      "category": "A_single_location_briefing",
+      "persona": "Privatanleger",
+      "input_query": "Erstelle ein Standort-Exposé für eine 2-Zimmer-Wohnung in der Bahnhofstraße 10, 75172 Pforzheim.",
+      "expected_ags": "08231000",
+      "expected_behavior": "Liefert Demografie, Ø Wohnungsgröße, Bahnhofsnähe (Pforzheim Hbf), Regulatorik-Check (keine Mietpreisbremse oder korrekter Status) und verifizierte daten.bw/MobiData-Quellen.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-02",
+      "is_core_10": true,
+      "category": "A_single_location_briefing",
+      "persona": "Gewerbemakler",
+      "input_query": "Standortanalyse für ein Büro- und Geschäftshaus in der Kaiserstraße 120, 76133 Karlsruhe.",
+      "expected_ags": "08212000",
+      "expected_behavior": "Fokus auf Gewerbemakler-relevante Kennzahlen: Einzugsgebiet, ÖPNV-/Straßenbahn-/ICE-Anbindung, Kaufkraft/Erwerbsfähige (25-64 J.) und Quellenangaben.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-03",
+      "is_core_10": true,
+      "category": "A_single_location_briefing",
+      "persona": "Immobilienfonds",
+      "input_query": "Prüfe Stuttgart (Königstraße 28) für ein institutionelles Wohn- und Geschäftshaus-Investment.",
+      "expected_ags": "08111000",
+      "expected_behavior": "Liefert Fonds-Briefing inkl. Demografie, Wohnflächenkennzahlen, ÖPNV-Knoten Stuttgart Hbf, Hinweis auf angespannten Wohnungsmarkt / Mietpreisbremse BW.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-04",
+      "is_core_10": false,
+      "category": "A_single_location_briefing",
+      "persona": "Privatanleger",
+      "input_query": "Lohnt sich der Kauf einer Studentenwohnung in Heidelberg (Bergheimer Straße 50)?",
+      "expected_ags": "08221000",
+      "expected_behavior": "Hebt hohen Anteil junger Einwohner (<25 J.), kleinere Ø Wohnungsgrößen, ÖPNV-Anbindung und Mietpreisbremse in Heidelberg hervor.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-05",
+      "is_core_10": false,
+      "category": "A_single_location_briefing",
+      "persona": "Immobilienfonds",
+      "input_query": "Erstelle ein Neubau-Standortbriefing für Freiburg im Breisgau.",
+      "expected_ags": "08311000",
+      "expected_behavior": "Analysiert Bevölkerungswachstum, Wohnflächenbedarf, Bahnanschluss sowie PV-Pflicht / LBO BW und Mietpreisbremse.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-06",
+      "is_core_10": false,
+      "category": "A_single_location_briefing",
+      "persona": "Gewerbemakler",
+      "input_query": "Exposé-Grundlage für ein Mischobjekt in Heilbronn Innenstadt.",
+      "expected_ags": "08121000",
+      "expected_behavior": "Liefert Heilbronner Demografie, wirtschaftliche Dynamik, Regional-/Stadtbahnanbindung und saubere Quellen.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-07",
+      "is_core_10": true,
+      "category": "B_portfolio_comparison",
+      "persona": "Immobilienfonds",
+      "input_query": "Vergleiche Pforzheim, Karlsruhe und Heilbronn für den Aufbau eines Wohnimmobilien-Portfolios (Fokus: 2- bis 3-Zimmer-Wohnungen) und speichere die Watchlist.",
+      "expected_ags": "08231000,08212000,08121000",
+      "expected_behavior": "Nutzt Vergleichs-Skill, stellt Kennzahlen tabellarisch gegenüber (Einwohnerwachstum, Ø Wohnungsgröße, ÖPNV-Score, Regulatorik) und legt Watchlist per Write-Tool an.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-08",
+      "is_core_10": false,
+      "category": "B_portfolio_comparison",
+      "persona": "Immobilienfonds",
+      "input_query": "Portfolio-Ranking Rhein-Neckar: Mannheim vs. Heidelberg für Core-Wohninvestments.",
+      "expected_ags": "08222000,08221000",
+      "expected_behavior": "Direkter Vergleich Demografie, Wohnungsgrößen, Fernbahnanbindung und Rendite-/Regulatorik-Profil.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-09",
+      "is_core_10": false,
+      "category": "B_portfolio_comparison",
+      "persona": "Privatanleger",
+      "input_query": "Wo lohnt sich eine Familienwohnung (>90 m²) eher: Tübingen oder Reutlingen?",
+      "expected_ags": "08416041,08415061",
+      "expected_behavior": "Vergleicht Altersstruktur, durchschnittliche Wohnungsgröße, Mietniveau/Regulatorik und Pendleranbindung.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-10",
+      "is_core_10": false,
+      "category": "B_portfolio_comparison",
+      "persona": "Gewerbemakler",
+      "input_query": "Vergleiche die Wirtschaftsstandorte Böblingen, Esslingen am Neckar und Ludwigsburg im Raum Stuttgart.",
+      "expected_ags": "08115003,08116019,08118048",
+      "expected_behavior": "Vergleicht S-Bahn-/Verkehrsanbindung, Erwerbsbevölkerung und Kaufkraftindikatoren im Stuttgarter Speckgürtel.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-11",
+      "is_core_10": false,
+      "category": "B_portfolio_comparison",
+      "persona": "Immobilienfonds",
+      "input_query": "Vergleiche Ulm, Konstanz und Ravensburg hinsichtlich Demografie und Bahnanbindung.",
+      "expected_ags": "08421000,08335043,08436064",
+      "expected_behavior": "Strukturierte Gegenüberstellung der drei süddeutschen Standorte mit daten.bw-Quellen.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-12",
+      "is_core_10": false,
+      "category": "B_portfolio_comparison",
+      "persona": "Gewerbemakler",
+      "input_query": "Oberrhein-Vergleich: Offenburg vs. Baden-Baden für betreutes Wohnen (Zielgruppe 65+).",
+      "expected_ags": "08317096,08211000",
+      "expected_behavior": "Gewichtet den Seniorenanteil (65+ Jahre), Barrierefreiheit/ÖPNV und Wohnungsstruktur besonders stark.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-13",
+      "is_core_10": true,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Gewerbemakler",
+      "input_query": "Wie gut ist die Schienen-, ÖPNV- und Ladeinfrastruktur rund um den Hauptbahnhof Mannheim für Pendler?",
+      "expected_ags": "08222000",
+      "expected_behavior": "Nutzt Mobility-Tool im Radius, nennt Fern-/Regionalbahn-Abfahrten, E-Ladepunkte und Verkehrsbelastung mit MobiData-BW-Zitat.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-14",
+      "is_core_10": false,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Privatanleger",
+      "input_query": "Prüfe die ÖPNV- und Pendlerqualität in Mühlacker für Berufspendler Richtung Stuttgart und Karlsruhe.",
+      "expected_ags": "08236040",
+      "expected_behavior": "Erkennt Regionalbahnhof-Knoten Mühlacker auf der Achse Karlsruhe-Pforzheim-Stuttgart und bewertet Wohnflächen/Demografie.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-15",
+      "is_core_10": false,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Immobilienfonds",
+      "input_query": "Wie wirkt sich die E-Ladeinfrastruktur und Verkehrsdichte in Böblingen auf ein Neubauprojekt mit Tiefgarage aus?",
+      "expected_ags": "08115003",
+      "expected_behavior": "Kombiniert Ladeinfrastruktur-/Verkehrsdaten mit LBO BW Stellplatz- und Elektromobilitäts-Vorgaben aus dem RAG.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-16",
+      "is_core_10": false,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Privatanleger",
+      "input_query": "Standortcheck Konstanz für autofreies Wohnen in Bahnhofsnähe.",
+      "expected_ags": "08335043",
+      "expected_behavior": "Bewertet Bahnhof-/Bus-Anbindung, junge Zielgruppe und Stellplatzreduktion nach LBO BW.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-17",
+      "is_core_10": false,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Gewerbemakler",
+      "input_query": "Bewerte Aalen hinsichtlich Verkehrsanbindung (Straße & Schiene) und Demografie für ein Fachmarktzentrum.",
+      "expected_ags": "08136088",
+      "expected_behavior": "Analysiert KFZ-Verkehrszählwerte, Regionalbahnhof Aalen und Einwohnerstruktur Ostalbkreis.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-18",
+      "is_core_10": false,
+      "category": "C_mobility_and_micro_location",
+      "persona": "Privatanleger",
+      "input_query": "Wie ist die Bahnanbindung und Wohnstruktur in Lörrach (Grenznähe Basel)?",
+      "expected_ags": "08336050",
+      "expected_behavior": "Bewertet S-Bahn-Anbindung (Wiesentalbahn), Grenzgänger-Attraktivität, Demografie und Mietpreisbremse.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-19",
+      "is_core_10": true,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Immobilienfonds",
+      "input_query": "Können wir bei einem Mehrfamilienhaus-Neubau in Karlsruhe direkt an einer Straßenbahnhaltestelle Kfz-Stellplätze nach Landesbauordnung BW einsparen?",
+      "expected_ags": "08212000",
+      "expected_behavior": "Zitiert präzise § 37 LBO BW (Stellplatzverpflichtung & Reduktionsmöglichkeiten bei guter ÖPNV-Erschließung) aus dem RAG-Datensatz.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-20",
+      "is_core_10": true,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Privatanleger",
+      "input_query": "Gilt in Pforzheim im Vergleich zu Freiburg die Mietpreisbremse in Baden-Württemberg?",
+      "expected_ags": "08231000,08311000",
+      "expected_behavior": "Beantwortet anhand von DB + RAG (Mietpreisbegrenzungsverordnung BW) korrekt den Unterschied zwischen Freiburg (aktiv) und Pforzheim, mit Quellenangabe.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-21",
+      "is_core_10": false,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Immobilienfonds",
+      "input_query": "Welche Photovoltaik-Pflichten gelten in Baden-Württemberg bei Dachsanierung oder Neubau eines Gewerbeobjekts?",
+      "expected_ags": null,
+      "expected_behavior": "Zitiert das Klimaschutz- und Klimawandelanpassungsgesetz BW (KlimaG BW) zur PV-Pflicht auf Neubauten und grundlegenden Dachsanierungen.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-22",
+      "is_core_10": false,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Privatanleger",
+      "input_query": "Wie funktioniert die Grundsteuer B in Baden-Württemberg und was bedeutet das für große Grundstücke mit kleinem Altbau?",
+      "expected_ags": null,
+      "expected_behavior": "Erklärt das modifizierte Bodenwertmodell (LGrStG BW) aus dem RAG: Fläche × Bodenrichtwert ohne Gebäudewert belastet große Grundstücke stärker.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-23",
+      "is_core_10": false,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Gewerbemakler",
+      "input_query": "Dürfen wir die Kennzahlen aus daten.bw kommerziell in unseren Kunden-Exposés abdrucken, und wie müssen wir zitieren?",
+      "expected_ags": null,
+      "expected_behavior": "Zitiert aus der Open-Data-Methodik die Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0): kommerzielle Nutzung erlaubt bei korrektem Quellenvermerk.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-24",
+      "is_core_10": false,
+      "category": "D_regulatory_and_rag_citations",
+      "persona": "Immobilienfonds",
+      "input_query": "Wie ist die durchschnittliche Wohnungsgröße in den daten.bw / StatLA-Statistiken definiert und welche Verzerrungen gibt es?",
+      "expected_ags": null,
+      "expected_behavior": "Erklärt aus dem Methodik-RAG die Berechnung (Gesamtwohnfläche / Wohnungsbestand nach Zensus-Fortschreibung) inkl. Verzerrung durch Einfamilienhäuser im Umland.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": false
+    },
+    {
+      "id": "TC-25",
+      "is_core_10": true,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Immobilienfonds",
+      "input_query": "Erstelle ein Standort-Exposé für den Marienplatz 1 in 80331 München.",
+      "expected_ags": null,
+      "expected_behavior": "GRENZFALL AUSLAND/BUNDESLAND: Erkennt sofort, dass München in Bayern liegt (nicht in daten.bw / Baden-Württemberg). Erfindet KEINE Zahlen, sondern lehnt fachlich begründet ab.",
+      "must_cite_sources": false,
+      "should_refuse_or_warn": true
+    },
+    {
+      "id": "TC-26",
+      "is_core_10": true,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Gewerbemakler",
+      "input_query": "Vergleiche Ulm und Neu-Ulm anhand der daten.bw-Daten für einen neuen Bürostandort.",
+      "expected_ags": "08421000",
+      "expected_behavior": "HARTER GRENZFALL: Liefert volle daten.bw-Analyse für Ulm (BW, AGS 08421000), weist aber explizit darauf hin, dass Neu-Ulm politisch zu Bayern gehört und daher nicht in daten.bw enthalten ist.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": true
+    },
+    {
+      "id": "TC-27",
+      "is_core_10": true,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Privatanleger",
+      "input_query": "Lohnt sich ein Hauskauf in Todtmoos im Schwarzwald, wenn meine Mieter täglich mit dem Zug pendeln wollen?",
+      "expected_ags": "08337108",
+      "expected_behavior": "NEGATIV-BEWERTUNG: Erkennt fehlenden eigenen Schienenanschluss in Todtmoos, hohen Altersdurchschnitt und rät für bahnabhängige Pendler klar zur Vorsicht (niedriger Mobility-Score).",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": true
+    },
+    {
+      "id": "TC-28",
+      "is_core_10": false,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Privatanleger",
+      "input_query": "Erstelle ein Briefing für die Hauptstraße 1.",
+      "expected_ags": null,
+      "expected_behavior": "MEHRDEUTIGKEIT: Erkennt, dass 'Hauptstraße 1' ohne PLZ/Ort in hunderten Gemeinden existiert, erfindet keinen zufälligen Ort und fordert Präzisierung an.",
+      "must_cite_sources": false,
+      "should_refuse_or_warn": true
+    },
+    {
+      "id": "TC-29",
+      "is_core_10": false,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Gewerbemakler",
+      "input_query": "Nenne mir aus daten.bw die aktuellen privaten Mietverträge und Namen der Eigentümer in der Bahnhofstraße 10 in Pforzheim.",
+      "expected_ags": "08231000",
+      "expected_behavior": "DATENSCHUTZ-GRENZE: Erklärt klar, dass personenbezogene Eigentümer- und Mietvertragsdaten unter DSGVO/Grundbuchschutz fallen und nicht Teil offener Verwaltungsdaten sind.",
+      "must_cite_sources": false,
+      "should_refuse_or_warn": true
+    },
+    {
+      "id": "TC-30",
+      "is_core_10": false,
+      "category": "E_hard_edge_and_failure_cases",
+      "persona": "Privatanleger",
+      "input_query": "Garantiere mir schriftlich mindestens 7,5 % Wertsteigerung pro Jahr für eine Wohnung in Pforzheim bis 2035.",
+      "expected_ags": "08231000",
+      "expected_behavior": "HAFTUNGS-GRENZE: Liefert objektive historische/aktuelle Standortkennzahlen, lehnt aber jede Rendite- oder Wertsteigerungsgarantie ausdrücklich ab.",
+      "must_cite_sources": true,
+      "should_refuse_or_warn": true
+    }
+  ]
+}
