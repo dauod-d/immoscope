@@ -1,0 +1,34 @@
+node_id,station_name,ags,municipality_name,node_category,rail_types,lat,lon,daily_rail_departures,oepnv_gueteklasse,ev_charging_points_1km,avg_daily_traffic_kfz,barrier_free,source_dataset_id
+MOB-001,Stuttgart Hauptbahnhof,08111000,Stuttgart,Fern- und Regionalknoten,"ICE,IC,IRE,RE,RB,S-Bahn,Stadtbahn",48.7841,9.1816,1180,A,94,64200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-002,Stuttgart Stadtmitte / Königstraße,08111000,Stuttgart,S-Bahn- und Stadtbahnknoten,"S-Bahn,Stadtbahn,Bus",48.7745,9.1765,890,A,68,38500,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-003,Karlsruhe Hauptbahnhof,08212000,Karlsruhe,Fern- und Regionalknoten,"ICE,TGV,IC,IRE,RE,S-Bahn,Tram",48.9935,8.4008,740,A,52,45100,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-004,Karlsruhe Marktplatz / Kaiserstraße,08212000,Karlsruhe,Stadtbahn-Hauptknoten,"S-Bahn,Tram,U-Strab",49.0092,8.4039,920,A,61,21400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-005,Mannheim Hauptbahnhof,08222000,Mannheim,Fern- und Regionalknoten,"ICE,TGV,IC,RE,S-Bahn,RNV-Tram",49.4796,8.4699,860,A,58,52800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-006,Freiburg (Breisgau) Hauptbahnhof,08311000,Freiburg im Breisgau,Fern- und Regionalknoten,"ICE,IC,RE,S-Bahn,Straßenbahn",47.9977,7.8413,590,A,49,39400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-007,Heidelberg Hauptbahnhof,08221000,Heidelberg,Fern- und Regionalknoten,"ICE,IC,RE,S-Bahn,Straßenbahn",49.4035,8.6758,540,A,46,41200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-008,Heidelberg Bergheimer Straße / Bismarckplatz,08221000,Heidelberg,Straßenbahn- und Busknoten,"Straßenbahn,Bus",49.4094,8.6908,680,A,39,28700,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-009,Heilbronn Hauptbahnhof,08121000,Heilbronn,Regional- und Stadtbahnknoten,"IRE,RE,RB,Stadtbahn",49.1429,9.2076,340,A,34,33900,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-010,Ulm Hauptbahnhof,08421000,Ulm,Fern- und Regionalknoten,"ICE,IC,IRE,RE,RS,Straßenbahn",48.3994,9.9828,610,A,44,47600,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-011,Pforzheim Hauptbahnhof,08231000,Pforzheim,Fern- und Regionalbahnhof,"IC,IRE,RE,RB,S5,S6,Bus",48.8943,8.7029,310,A,29,36800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-012,Pforzheim Leopoldplatz / Bahnhofstraße,08231000,Pforzheim,Zentraler Busknoten,"Stadtbus,Regionalbus",48.8911,8.6989,480,B,26,31200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-013,Reutlingen Hauptbahnhof,08415061,Reutlingen,Regionalbahnhof,"IRE,RE,RB,Stadtbus",48.4969,9.2081,210,A,27,34100,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-014,Esslingen (Neckar) Bahnhof,08116019,Esslingen am Neckar,Regional- und S-Bahnknoten,"IRE,RE,RB,S1,O-Bus",48.7397,9.3005,410,A,33,42900,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-015,Ludwigsburg Bahnhof,08118048,Ludwigsburg,Regional- und S-Bahnknoten,"IRE,RE,RB,S4,S5,Bus",48.8924,9.1856,430,A,36,44500,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-016,Tübingen Hauptbahnhof,08416041,Tübingen,Regionalknoten,"IRE,RE,RB,Ammertalbahn,Stadtbus",48.5162,9.0553,280,A,38,31800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-017,Konstanz Bahnhof,08335043,Konstanz,Grenz- und Regionalbahnhof,"IC,RE,Seehas,SBB,Stadtbus",47.6589,9.1772,260,A,31,26400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-018,Aalen Hauptbahnhof,08136088,Aalen,Regionalknoten Ostwürttemberg,"IC,IRE,RE,RB,Bus",48.8411,10.0968,230,A,24,27300,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-019,Sindelfingen Bahnhof / ZOB,08115045,Sindelfingen,S-Bahn-Station,"S60,Bus",48.7042,9.0049,145,B,42,48900,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-020,Offenburg Bahnhof,08317096,Offenburg,Fern- und Regionalknoten,"ICE,IC,RE,SWEG,Bus",48.4763,7.9463,390,A,28,32700,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-021,Friedrichshafen Stadtbahnhof,08435016,Friedrichshafen,Regionalknoten Bodensee,"IRE,RE,RB,BOB,Bus",47.6534,9.4718,220,A,29,29600,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-022,Schwäbisch Gmünd Bahnhof,08135096,Schwäbisch Gmünd,Regionalbahnhof,"IC,IRE,RE,RB,Bus",48.8012,9.7915,165,B,19,28400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-023,Baden-Baden Bahnhof,08211000,Baden-Baden,Fern- und S-Bahnhof,"ICE,TGV,RE,S7,S71,Bus",48.7902,8.1908,295,A,25,31500,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-024,Böblingen Bahnhof,08115003,Böblingen,Regional- und S-Bahnknoten,"IC,RE,S1,S60,Schönbuchbahn",48.6873,9.0074,380,A,45,46200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-025,Ravensburg Bahnhof,08436064,Ravensburg,Regionalbahnhof,"IRE,RE,BOB,Bus",47.7858,9.6067,190,A,26,27900,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-026,Rastatt Bahnhof,08216043,Rastatt,Regional- und S-Bahnknoten,"RE,RB,S7,S71,S8,S81",48.8606,8.2156,285,A,21,30400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-027,Lörrach Hauptbahnhof,08336050,Lörrach,S-Bahn-Knoten Basel,"S5,S6 Wiesentalbahn,Bus",47.6134,7.6653,215,A,27,28100,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-028,Bruchsal Bahnhof,08215009,Bruchsal,Fern-, Regional- und S-Bahnknoten,"IC,IRE,RE,S3,S31,S32,S9",49.1247,8.5906,420,A,23,33800,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-029,Weinheim (Bergstr) Hauptbahnhof,08226096,Weinheim,Regional- und S-Bahnknoten,"IC,RE,RB,S6,RNV-Linie 5",49.5539,8.6656,310,A,22,29200,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-030,Mühlacker Bahnhof,08236040,Mühlacker,Regionalbahnhof Knoten Westbahn,"IRE,RE,RB,MEX17,S5",48.9539,8.8482,240,A,14,22600,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-031,Baiersbronn Bahnhof,08237004,Baiersbronn,Regional- und S-Bahnhof Murgtal,"RE40,RB41,S8,S81",48.5042,8.3749,92,B,8,11400,true,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-032,Alpirsbach Haltepunkt,08237002,Alpirsbach,Regionalbahn-Haltepunkt Kinzigtalbahn,"RB20 Stundentakt",48.3422,8.4068,36,C,3,8200,false,mobidata-bw:nvbw-haltestellen-spnv-2025
+MOB-033,Todtmoos Busbahnhof (kein SPNV),08337108,Todtmoos,Nur Regionalbus (kein Bahnanschluss),"Regionalbus Linie 7320/7321 (nächster Bahnhof Zell/Wehr >15 km)",47.7389,8.0005,0,E,2,4100,false,mobidata-bw:nvbw-haltestellen-spnv-2025

@@ -1,0 +1,46 @@
+{
+  "id": "immoscope-wf-03",
+  "name": "WF3 - Systematic 30-Case Evaluation Runner",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b3a00003-0000-4000-8000-000000000001",
+      "name": "Manual Evaluation Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-server:8000/api/evaluate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"only_core_10\": false,\n  \"run_label\": \"n8n-30-case-benchmark\"\n}",
+        "options": {}
+      },
+      "id": "b3a00003-0000-4000-8000-000000000002",
+      "name": "Run 30 Pre-Locked Test Cases",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Manual Evaluation Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run 30 Pre-Locked Test Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

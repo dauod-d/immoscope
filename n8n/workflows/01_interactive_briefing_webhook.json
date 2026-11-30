@@ -1,0 +1,107 @@
+{
+  "id": "immoscope-wf-01",
+  "name": "WF1 - ImmoScope Interactive Briefing Webhook",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "immoscope-briefing",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b1a00001-0000-4000-8000-000000000001",
+      "name": "Briefing Webhook Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "immoscope-briefing"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://mcp-server:8000/api/tools/resolve",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.body.query || $json.query || 'Pforzheim' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a00001-0000-4000-8000-000000000002",
+      "name": "MCP Read - Resolve BW Location",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-server:8000/api/briefing",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ query: $('Briefing Webhook Intake').item.json.body?.query || $('Briefing Webhook Intake').item.json.query || 'Pforzheim', persona: $('Briefing Webhook Intake').item.json.body?.persona || $('Briefing Webhook Intake').item.json.persona || 'Immobilienfonds', via_n8n: false }) }}",
+        "options": {}
+      },
+      "id": "b1a00001-0000-4000-8000-000000000003",
+      "name": "Execute MCP + Skills + RAG Briefing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "b1a00001-0000-4000-8000-000000000004",
+      "name": "Return Exposé JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Briefing Webhook Intake": {
+      "main": [
+        [
+          {
+            "node": "MCP Read - Resolve BW Location",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Read - Resolve BW Location": {
+      "main": [
+        [
+          {
+            "node": "Execute MCP + Skills + RAG Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute MCP + Skills + RAG Briefing": {
+      "main": [
+        [
+          {
+            "node": "Return Exposé JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

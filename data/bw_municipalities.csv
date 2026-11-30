@@ -1,0 +1,30 @@
+ags,name,district,region,lat,lon,population,pop_growth_5y_pct,share_under_25_pct,share_25_64_pct,share_65_plus_pct,avg_apartment_sqm,total_dwellings,living_space_per_capita_sqm,rent_index_eur_sqm,bodenrichtwert_eur_sqm,mietpreisbremse_active,data_year,source_dataset_id
+08111000,Stuttgart,Stadtkreis Stuttgart,Region Stuttgart,48.7758,9.1829,613111,1.4,24.1,56.8,19.1,78.4,321400,41.1,15.80,1850,true,2025,daten-bw:statla-zensus-wohnungen-08111
+08212000,Karlsruhe,Stadtkreis Karlsruhe,TechnologieRegion Karlsruhe,49.0069,8.4037,309964,2.1,25.4,55.2,19.4,81.2,163800,42.9,13.40,1120,true,2025,daten-bw:statla-zensus-wohnungen-08212
+08222000,Mannheim,Stadtkreis Mannheim,Rhein-Neckar,49.4875,8.4660,316877,2.3,24.8,56.1,19.1,77.9,168900,41.5,12.60,940,false,2025,daten-bw:statla-zensus-wohnungen-08222
+08311000,Freiburg im Breisgau,Stadtkreis Freiburg,Südlicher Oberrhein,47.9990,7.8421,237244,3.4,27.9,54.3,17.8,79.1,122500,40.8,15.40,1480,true,2025,daten-bw:statla-zensus-wohnungen-08311
+08221000,Heidelberg,Stadtkreis Heidelberg,Rhein-Neckar,49.3988,8.6724,162960,2.6,28.6,53.9,17.5,80.5,82100,40.6,15.10,1420,true,2025,daten-bw:statla-zensus-wohnungen-08221
+08121000,Heilbronn,Stadtkreis Heilbronn,Heilbronn-Franken,49.1427,9.2109,130093,3.1,25.2,54.9,19.9,85.6,63400,41.7,11.90,790,true,2025,daten-bw:statla-zensus-wohnungen-08121
+08421000,Ulm,Stadtkreis Ulm,Donau-Iller,48.4011,9.9876,129942,3.3,25.7,55.0,19.3,84.3,64800,42.0,13.10,980,true,2025,daten-bw:statla-zensus-wohnungen-08421
+08231000,Pforzheim,Stadtkreis Pforzheim,Nordschwarzwald,48.8922,8.6946,128992,2.4,25.6,53.2,21.2,83.8,63100,41.0,10.20,560,false,2025,daten-bw:statla-zensus-wohnungen-08231
+08415061,Reutlingen,Landkreis Reutlingen,Neckar-Alb,48.4914,9.2043,118528,1.9,24.3,54.1,21.6,89.4,57200,43.1,12.20,820,true,2025,daten-bw:statla-zensus-wohnungen-08415
+08116019,Esslingen am Neckar,Landkreis Esslingen,Region Stuttgart,48.7433,9.3071,95881,1.7,23.9,54.8,21.3,85.1,47100,41.8,13.60,1090,true,2025,daten-bw:statla-zensus-wohnungen-08116
+08118048,Ludwigsburg,Landkreis Ludwigsburg,Region Stuttgart,48.8973,9.1916,94859,1.6,24.2,55.3,20.5,84.7,46800,41.8,13.90,1150,true,2025,daten-bw:statla-zensus-wohnungen-08118
+08416041,Tübingen,Landkreis Tübingen,Neckar-Alb,48.5216,9.0576,93615,3.8,29.8,53.4,16.8,81.6,45200,39.4,15.20,1340,true,2025,daten-bw:statla-zensus-wohnungen-08416
+08335043,Konstanz,Landkreis Konstanz,Hochrhein-Bodensee,47.6779,9.1732,85770,1.5,27.1,53.1,19.8,80.9,44100,41.6,14.90,1390,true,2025,daten-bw:statla-zensus-wohnungen-08335
+08136088,Aalen,Ostalbkreis,Ostwürttemberg,48.8378,10.0933,69117,1.8,24.7,53.0,22.3,94.8,33400,45.8,10.10,490,false,2025,daten-bw:statla-zensus-wohnungen-08136
+08115045,Sindelfingen,Landkreis Böblingen,Region Stuttgart,48.7133,9.0028,65504,1.2,23.8,54.2,22.0,86.3,32100,42.3,13.30,1020,true,2025,daten-bw:statla-zensus-wohnungen-08115
+08317096,Offenburg,Ortenaukreis,Südlicher Oberrhein,48.4721,7.9447,62195,2.9,24.1,53.6,22.3,88.7,30800,43.9,11.80,680,true,2025,daten-bw:statla-zensus-wohnungen-08317
+08435016,Friedrichshafen,Bodenseekreis,Bodensee-Oberschwaben,47.6542,9.4792,63441,2.7,23.6,54.4,22.0,87.9,32400,44.9,13.20,990,true,2025,daten-bw:statla-zensus-wohnungen-08435
+08135096,Schwäbisch Gmünd,Ostalbkreis,Ostwürttemberg,48.7995,9.7981,62726,1.5,24.9,52.8,22.3,92.4,30100,44.3,10.40,510,false,2025,daten-bw:statla-zensus-wohnungen-08135
+08211000,Baden-Baden,Stadtkreis Baden-Baden,TechnologieRegion Karlsruhe,48.7606,8.2398,57420,2.2,20.4,50.8,28.8,91.5,31900,50.8,12.90,960,true,2025,daten-bw:statla-zensus-wohnungen-08211
+08115003,Böblingen,Landkreis Böblingen,Region Stuttgart,48.6855,9.0153,52093,2.5,24.4,55.6,20.0,85.9,25600,42.2,13.70,1060,true,2025,daten-bw:statla-zensus-wohnungen-08115
+08436064,Ravensburg,Landkreis Ravensburg,Bodensee-Oberschwaben,47.7819,9.6136,51788,2.1,24.5,53.8,21.7,88.2,25900,44.1,12.70,890,true,2025,daten-bw:statla-zensus-wohnungen-08436
+08216043,Rastatt,Landkreis Rastatt,TechnologieRegion Karlsruhe,48.8585,8.2036,51800,1.9,23.7,54.1,22.2,89.1,25400,43.7,11.30,620,true,2025,daten-bw:statla-zensus-wohnungen-08216
+08336050,Lörrach,Landkreis Lörrach,Hochrhein-Bodensee,47.6156,7.6615,50239,1.8,24.6,54.0,21.4,86.4,24900,42.8,13.80,970,true,2025,daten-bw:statla-zensus-wohnungen-08336
+08215009,Bruchsal,Landkreis Karlsruhe,TechnologieRegion Karlsruhe,49.1246,8.5980,47014,2.8,23.9,54.7,21.4,91.3,22800,44.3,11.60,690,false,2025,daten-bw:statla-zensus-wohnungen-08215
+08226096,Weinheim,Rhein-Neckar-Kreis,Rhein-Neckar,49.5450,8.6696,45581,1.1,22.8,52.9,24.3,92.0,22600,45.6,12.40,830,true,2025,daten-bw:statla-zensus-wohnungen-08226
+08236040,Mühlacker,Enzkreis,Nordschwarzwald,48.9517,8.8407,26780,1.6,24.1,53.5,22.4,93.6,12900,45.1,10.50,520,false,2025,daten-bw:statla-zensus-wohnungen-08236
+08237004,Baiersbronn,Landkreis Freudenstadt,Nordschwarzwald,48.5056,8.3711,15089,0.3,21.5,51.2,27.3,99.4,7850,51.7,8.90,260,false,2025,daten-bw:statla-zensus-wohnungen-08237
+08237002,Alpirsbach,Landkreis Freudenstadt,Nordschwarzwald,48.3461,8.4042,6214,-1.4,20.8,51.0,28.2,102.1,3180,52.3,8.20,210,false,2025,daten-bw:statla-zensus-wohnungen-08237
+08337108,Todtmoos,Landkreis Waldshut,Hochrhein-Bodensee,47.7392,8.0014,2048,-2.1,18.9,49.6,31.5,98.7,1240,59.8,8.40,195,false,2025,daten-bw:statla-zensus-wohnungen-08337

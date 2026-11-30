@@ -1,0 +1,75 @@
+{
+  "id": "immoscope-wf-02",
+  "name": "WF2 - Nightly daten.bw & MobiData CKAN Sync",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "b2a00002-0000-4000-8000-000000000001",
+      "name": "Nightly 24h Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://mcp-server:8000/api/sync-ckan",
+        "options": {}
+      },
+      "id": "b2a00002-0000-4000-8000-000000000002",
+      "name": "Sync daten.bw & MobiData CKAN APIs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://mcp-server:8000/api/health",
+        "options": {}
+      },
+      "id": "b2a00002-0000-4000-8000-000000000003",
+      "name": "Verify Database & RAG Health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Nightly 24h Schedule": {
+      "main": [
+        [
+          {
+            "node": "Sync daten.bw & MobiData CKAN APIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync daten.bw & MobiData CKAN APIs": {
+      "main": [
+        [
+          {
+            "node": "Verify Database & RAG Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

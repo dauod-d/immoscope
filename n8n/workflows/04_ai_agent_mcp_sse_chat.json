@@ -1,0 +1,92 @@
+{
+  "id": "immoscope-wf-04",
+  "name": "WF4 - AI Agent + Official MCP Client (SSE)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "b4a00004-0000-4000-8000-000000000001",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 300],
+      "webhookId": "immoscope-mcp-chat"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Du bist ImmoScope BW. Rufe zuerst mcp_get_agent_skill auf, löse Orte mit mcp_resolve_bw_location auf, hole Zahlen über mcp_get_demographics_and_housing und mcp_get_mobility_and_rail_score sowie Recht/Methodik über mcp_retrieve_rag_sources. Speichere fertige Exposés mit mcp_save_expose_report."
+        }
+      },
+      "id": "b4a00004-0000-4000-8000-000000000002",
+      "name": "ImmoScope AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "sseEndpoint": "http://mcp-server:8000/mcp/sse",
+        "options": {}
+      },
+      "id": "b4a00004-0000-4000-8000-000000000003",
+      "name": "ImmoScope MCP Server (SSE)",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [620, 520]
+    },
+    {
+      "parameters": {
+        "model": "llama3.2:latest",
+        "options": {
+          "temperature": 0.15
+        }
+      },
+      "id": "b4a00004-0000-4000-8000-000000000004",
+      "name": "Ollama / Uni-Server Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [400, 520]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "ImmoScope AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ImmoScope MCP Server (SSE)": {
+      "ai_tool": [
+        [
+          {
+            "node": "ImmoScope AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama / Uni-Server Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "ImmoScope AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
